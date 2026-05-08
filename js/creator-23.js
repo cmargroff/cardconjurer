@@ -5552,6 +5552,31 @@ if (document.querySelector('#lockSetSymbolURL').checked) {
 	setSymbol.src = localStorage.getItem('lockSetSymbolURL');
 }
 
+let USING_DB = false;
+
+async function initDB() {
+	if (!('indexedDB' in window) || !("Dexie" in window)) {
+		console.error('Your browser does not support IndexedDB, which is required to save images from URLs. Please use a different browser to access this feature.');
+		return;
+	}
+
+	return new Promise((resolve, reject) => {
+		var db = new Dexie(DB_NAME);
+		console.log(db)
+		db.version(DB_VERSION).stores(DB_TABLES);
+		db.open()
+		.then(() =>{
+			USING_DB = true;
+			resolve(db);
+		})
+		.catch(err => {
+			console.error("Failed to open db: " + (err.stack || err));
+			USING_DB = false;
+			reject(err);
+		});
+	});
+}
+
 //bind inputs together
 bindInputs('#frame-editor-hsl-hue', '#frame-editor-hsl-hue-slider');
 bindInputs('#frame-editor-hsl-saturation', '#frame-editor-hsl-saturation-slider');
@@ -5562,3 +5587,4 @@ bindInputs('#show-guidelines', '#show-guidelines-2', true);
 loadScript('/js/frames/groupStandard-3.js');
 loadAvailableCards();
 initDraggableArt();
+initDB();
