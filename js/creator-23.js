@@ -5037,24 +5037,25 @@ function getCardKey() {
 
 function saveCard(saveFromFile) {
 	var cardKeys = JSON.parse(localStorage.getItem('cardKeys')) || [];
-	var cardKey, cardToSave;
+	var cardKey, cardToSave, cardName = getCardName();
 	if (saveFromFile) {
 		cardKey = saveFromFile.key;
 	} else {
-		cardKey = getCardName();
+		cardKey = getCardKey();
 	}
 	if (!saveFromFile) {
-		cardKey = prompt('Enter the name you would like to save your card under:', cardKey);
-		if (!cardKey) {return null;}
+		cardName = prompt('Enter the name you would like to save your card under:', cardName);
+		card.name = cardName;
+		cardKey = getCardKey();
 	}
 	cardKey = cardKey.trim();
 	if (cardKeys.includes(cardKey)) {
-		if (!confirm('Would you like to overwrite your card previously saved as "' + cardKey + '"?\n(Clicking "cancel" will affix a version number)')) {
+		if (!confirm('Would you like to overwrite your card previously saved as "' + cardName + '"?\n(Clicking "cancel" will affix a version number)')) {
 			var originalCardKey = cardKey;
 			var cardKeyNumber = 1;
 			while (cardKeys.includes(cardKey)) {
 				cardKey = originalCardKey + ' (' + cardKeyNumber + ')';
-				cardKeyNumber ++;
+				cardKeyNumber++;
 			}
 		}
 	}
@@ -5071,7 +5072,6 @@ function saveCard(saveFromFile) {
 		localStorage.setItem(cardKey, JSON.stringify(cardToSave));
 		if (!cardKeys.includes(cardKey)) {
 			cardKeys.push(cardKey);
-			cardKeys.sort();
 			localStorage.setItem('cardKeys', JSON.stringify(cardKeys));
 			loadAvailableCards(cardKeys);
 		}
