@@ -1,3 +1,12 @@
+// DB config
+const DB_NAME = 'CardConjurerDB';
+const DB_VERSION = 1;
+
+const DB_TABLES = {
+	'cards': '++id, uuid, name, imageId, data',
+	'images': '++id, name, src'
+}
+
 //URL Params
 var params = new URLSearchParams(window.location.search);
 const debugging = params.get('debug') != null;
