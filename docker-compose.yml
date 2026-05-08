@@ -1,0 +1,8 @@
+services:
+  web:
+    image: nginx:1.21-alpine
+    ports:
+      - "4242:80"
+    volumes:
+      - ./:/usr/share/nginx/html/
+      - ./app.conf:/etc/nginx/nginx.conf
