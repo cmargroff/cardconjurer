@@ -348,8 +348,8 @@ a.underline {
 	position: fixed;
 	right: 0rem;
 	top: 0rem;
-	width: 4rem;
-	height: 4rem;
+	width: 2rem;
+	height: 2rem;
 	fill-rule: evenodd;
 	clip-rule: evenodd;
 	stroke-linejoin: round;
@@ -358,6 +358,7 @@ a.underline {
 	z-index: 100;
 	background: var(--color-primary);
 	border-radius: 0 0 0 0.5rem;
+	padding: calc(10/16 * 1rem);
 }
 .hamburger > path {
 	fill: none;
