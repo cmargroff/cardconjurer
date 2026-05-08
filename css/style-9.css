@@ -238,33 +238,33 @@ img {
 	font-family: belerenbsc;
 }
 h1.title {
-	font-size: 4rem;
+	font-size: 2.75rem;
 }
 .shadow {
 	text-shadow: 0.2rem 0.2rem 0.5rem black;
 }
 h1 {
-	font-size: 3rem;
+	font-size: 2.5rem;
 	font-family: Montserrat-SemiBold, Helvetica, Tahoma, Verdana, Geneva, sans-serif;
 	overflow-wrap: break-word;
 }
 h2 {
-	font-size: 2.5rem;
-	font-family: Montserrat-Medium, Helvetica, Tahoma, Verdana, Geneva, sans-serif;
-	overflow-wrap: break-word;
-}
-h3 {
 	font-size: 2rem;
 	font-family: Montserrat-Medium, Helvetica, Tahoma, Verdana, Geneva, sans-serif;
 	overflow-wrap: break-word;
 }
-h4 {
+h3 {
 	font-size: 1.5rem;
 	font-family: Montserrat-Medium, Helvetica, Tahoma, Verdana, Geneva, sans-serif;
 	overflow-wrap: break-word;
 }
+h4 {
+	font-size: 1rem;
+	font-family: Montserrat-Medium, Helvetica, Tahoma, Verdana, Geneva, sans-serif;
+	overflow-wrap: break-word;
+}
 h5 {
-	font-size: 1.25rem;
+	font-size: 0.875rem;
 	font-family: Montserrat-Medium, Helvetica, Tahoma, Verdana, Geneva, sans-serif;
 	overflow-wrap: break-word;
 }
