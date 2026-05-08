@@ -5023,6 +5023,18 @@ function importChanged() {
 	var unique = document.querySelector('#importAllPrints').checked ? 'prints' : '';
 	fetchScryfallData(document.querySelector("#import-name").value, importCard, unique);
 }
+
+let currentCardKey; // stores undefined or card unique key string
+function getCardKey() {
+	if (currentCardKey) {
+		return currentCardKey;
+	}
+	if (crypto && crypto.randomUUID) {
+		return crypto.randomUUID()
+	}
+	return getCardName();
+}
+
 function saveCard(saveFromFile) {
 	var cardKeys = JSON.parse(localStorage.getItem('cardKeys')) || [];
 	var cardKey, cardToSave;
